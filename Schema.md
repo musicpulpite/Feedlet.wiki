@@ -13,29 +13,45 @@
 index on `username, unique: true`<br/> 
 index on `session token, unique: true`
 
-## `Feeds/Sources`
+## `Feeds`
 
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
 |`id`             |integer    |not null, primary key    |
 |`user-id`        |integer    |not null, indexed        |
 |`feed_name`      |string     |not null                 |
-|`source_name`    |string     |not null                 |
+|`source_id`      |integer    |not null                 |
 
 index on `[feed_name, source], unique: true`<br/>
+
+## `Sources` 
+
+|column name      |data type  |details                  |
+|-----------------|-----------|-------------------------|
+|`id`             |integer    |not null, primary key    |
+|`source_name`    |string     |not null                 |
 
 ## `Articles`
  
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
 |`id`             |integer    |not null, primary key    |
-|`source_name`    |string     |not null, indexed        |
-|`source_url`     |string     |not null                 |
+|`source_id`      |integer    |not null, indexed        |
+|`article_url`    |string     |not null                 |
 |`title`          |string     |not null                 |
 |`author`         |string     |not null                 |
 |`date_created`   |datetime   |not null                 |
-|`snippet`        |text       |not null                 |
-|`already_read`   |boolean    |not null                 |
+|`content`        |text       |not null                 |
 
 index on `source_name`<br/>
+
+## `Reads`
+ 
+|column name      |data type  |details                  |
+|-----------------|-----------|-------------------------|
+|`id`             |integer    |not null, primary key    |
+|`user_id`        |string     |not null, indexed        |
+|`article_id`     |string     |not null, indexed        |
+
+index on `[user_id, article_id], unique: true`
 
