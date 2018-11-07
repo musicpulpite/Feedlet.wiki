@@ -30,6 +30,7 @@ index on `[feed_name, source], unique: true`<br/>
 |-----------------|-----------|-------------------------|
 |`id`             |integer    |not null, primary key    |
 |`source_name`    |string     |not null                 |
+|`source_url`     |string     |not null                 |
 
 ## `Articles`
  
