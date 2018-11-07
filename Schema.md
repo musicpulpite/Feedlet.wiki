@@ -23,7 +23,7 @@ index on `session token, unique: true`
 |`source_id`      |integer    |not null                 |
 
 index on `[feed_name, source], unique: true`<br/>
-note: feeds are topical collections of news sources created and named by the user. Therefore, there may be several rows with the same **user_id** and **feed_name** but different **source_id**'s listing all of the sources that one particular user put in one of his/her feeds.
+**N.B.** Feeds are topical collections of news sources created and named by the user. Therefore, there may be several rows with the same **user_id** and **feed_name** but different **source_id**'s listing all of the sources that one particular user put in one of his/her feeds.
 
 ## `Sources` 
 
