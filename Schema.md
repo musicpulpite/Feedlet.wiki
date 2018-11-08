@@ -13,19 +13,28 @@
 index on `username, unique: true`<br/> 
 index on `session token, unique: true`
 
-## `Feeds`
+## `User Feeds`
 
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
 |`id`             |integer    |not null, primary key    |
-|`user-id`        |integer    |not null, indexed        |
-|`feed_name`      |string     |not null                 |
-|`source_id`      |integer    |not null                 |
+|`user_id`        |integer    |not null, indexed        |
+|`feed_name`      |string     |not null, indexed        |
 
-index on `[feed_name, source], unique: true`<br/>
-**N.B.** Feeds are topical collections of news sources created and named by the user. Therefore, there may be several rows with the same **user_id** and **feed_name** but different **source_id**'s listing all of the sources that one particular user put in one of his/her feeds.
 
-## `Sources` 
+index on `[user_id, feed_name], unique: true`<br/>
+
+## `Feeds to Sources`
+
+|column name      |data type  |details                  |
+|-----------------|-----------|-------------------------|
+|`id`             |integer    |not null, primary key    |
+|`feed_id`        |integer    |not null, indexed        |
+|`source_id`      |integer    |not null, indexed        |
+
+index on `[feed_id, source_id], unique: true`<br/>
+
+## `Source URL's` 
 
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
