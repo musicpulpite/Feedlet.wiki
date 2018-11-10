@@ -3,14 +3,24 @@
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
 |`id`             |integer    |not null, primary key    |
-|`username`       |string     |not null, indexed        |
-|`email`          |string     |not null, indexed, unique|
+|`username`       |string     |not null, indexed, unique|
+|`email`          |string     |not null, unique         |
 |`password_digest`|string     |not null                 |
-|`session_token`  |string     |not null                 |
 |`created_at`     |datetime   |not null                 |
 |`updated_at`     |datetime   |not null                 |
 
 index on `username, unique: true`<br/> 
+index on `session token, unique: true`
+
+## `Sessions`
+|column name      |data type  |details                  |
+|-----------------|-----------|-------------------------|
+|`id`             |integer    |not null, primary key    |
+|`user_id`        |integer    |not null, indexed        |
+|`session_token`  |string     |not null, indexed, unique|
+
+**N.B.** This joins table allows for multiple logins from different devices/ browsers<br/>
+index on `user_id`<br/>
 index on `session token, unique: true`
 
 ## `User Feeds`
@@ -24,7 +34,7 @@ index on `session token, unique: true`
 
 index on `[user_id, feed_name], unique: true`<br/>
 
-## `Feeds to Sources`
+## `Feed Sources`
 
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
@@ -34,13 +44,15 @@ index on `[user_id, feed_name], unique: true`<br/>
 
 index on `[feed_id, source_id], unique: true`<br/>
 
-## `Source URL's` 
+## `Sources` 
 
-|column name      |data type  |details                  |
-|-----------------|-----------|-------------------------|
-|`id`             |integer    |not null, primary key    |
-|`source_name`    |string     |not null                 |
-|`source_url`     |string     |not null                 |
+|column name         |data type  |details                  |
+|--------------------|-----------|-------------------------|
+|`id`                |integer    |not null, primary key    |
+|`source_name`       |string     |not null, indexed        |
+|`source_logo_url'   |string     |not null                 |
+|`source_description'|text       |not null                 |
+|`source_url`        |string     |not null                 |
 
 ## `Articles`
  
