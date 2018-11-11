@@ -50,8 +50,8 @@ index on `[feed_id, source_id], unique: true`<br/>
 |--------------------|-----------|-------------------------|
 |`id`                |integer    |not null, primary key    |
 |`source_name`       |string     |not null, indexed        |
-|`source_logo_url'   |string     |not null                 |
-|`source_description'|text       |not null                 |
+|`source_logo_url`   |string     |not null                 |
+|`source_description`|text       |not null                 |
 |`source_url`        |string     |not null                 |
 
 ## `Articles`
