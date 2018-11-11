@@ -13,9 +13,10 @@
       53: { feed_name: "Humor", sources_ids: [61, 143, 85}
     },
     sources: {
-      2: { id: 2, source_name: "TechCrunch", source_url: "www.techcrunch.com"}, 
-      29: { id: 29, source_name: "The Economist", source_url: "www.economist.com"},
-      35: { id: 35, source_name: "Ars Technica", source_url: "www.arstechnica.com"},
+      2: { id: 2, source_name: "TechCrunch", source_image_url: "...",
+        source_description: "Up-to-date news on all things tech", source_url: "www.techcrunch.com"}, 
+      29: { id: 29, source_name: "The Economist", source_image_url: "...", 
+        source_description: "Features and Op-eds on science and computing", source_url: "www.economist.com"},
       ...
     },
     articles: {
