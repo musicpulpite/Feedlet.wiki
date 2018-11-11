@@ -13,4 +13,23 @@
 * `POST /api/session` - sign in
 * `DELETE /api/session` - sign out
 
-###
+### `user_feeds`
+* `GET /api/user_feeds` - retrieve all of a user's feeds along with their associated sources
+* `GET /api/user_feeds/:id` - retrieve all sources for a particular feed
+* `POST /api/user_feeds` - create a new feed
+* `DELETE /api/user_feeds/:id` - destroy a particular feed (and all of its dependent source associations)
+
+### `feed_sources`
+* `POST /api/feed_sources` - add a source to one of a user's feeds
+* `DELETE /api/feed_sources` - remove a source from one of a user's feeds
+
+### `sources`
+* `GET /api/sources` - retrieve basic information/descriptions for all sources hosted on Feedlet
+* `GET /api/sources/:id`
+
+### `articles`
+I may not actually store any article meta-data in my database and retrieve it fresh from third-party api's every time my users need it
+
+### `article_reads`
+* `GET /api/article_reads` - retrieve all "read" data for a particular user
+* `POST /api/article_reads` - add a "read" record to the data table
