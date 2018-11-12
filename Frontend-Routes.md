@@ -3,13 +3,13 @@
 The basic structure of my frontend components will be: 
 * `Root`<br/>
   *  `App`<br/>
+     * `/welcome` or `/login` or `/signup`
+     * or
      * `NavBar`
      * `SideBar`
      * (Main content Component)
 
 The following routes, defined in `Sidebar` will render the components in the main content section<br/>
-
-* `/welcome`
 
 * `/my` (Today page)
   * `SourcesIndex`
