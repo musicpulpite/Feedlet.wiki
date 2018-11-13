@@ -10,7 +10,6 @@
 |`updated_at`     |datetime   |not null                 |
 
 index on `username, unique: true`<br/> 
-index on `session token, unique: true`
 
 ## `Sessions`
 |column name      |data type  |details                  |
