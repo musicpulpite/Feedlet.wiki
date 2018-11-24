@@ -35,5 +35,5 @@ The following routes, defined in `Sidebar` will render the components in the mai
   * `SourcesPage`
 
 * `/search/:searchQuery` (search results from all subscribed sources)
-  *`SearchArticlesContainer`
-    *`ArticlesPage`
+  * `SearchArticlesContainer`
+    * `ArticlesPage`
