@@ -3,8 +3,8 @@
 The basic structure of my frontend components will be: 
 * `Root`<br/>
   *  `App`<br/>
-     * `/welcome` or `/login` or `/signup`
-     * or
+     * `/welcome` or `/login` or `/signup`<br/>
+      or
      * `NavBar`
      * `SideBar`
      * (Main content Component)
@@ -12,24 +12,24 @@ The basic structure of my frontend components will be:
 The following routes, defined in `Sidebar` will render the components in the main content section<br/>
 
 * `/my` (Today page)
-  * `SourcesIndex`
-    * `ArticleComponent`
+  * `TodayContentContainer`
+    * `ArticlesPage`
 
 * `/saved` (Read later tab)
-  * `ArticlesIndex`
-    * `ArticleComponent`
+  * `FavoriteArticlesContainer`
+    * `ArticlesPage`
 
 * `/latest` (All feeds)
-  * `FeedsIndex`
-    * `ArticleComponent`
+  * `AllArticlesContainer`
+    * `ArticlesPage`
 
 * `/category/:feed_name` (Latest articles from feed)
-  * `FeedsShow`
-    * `ArticleComponent`
+  * `FeedArticlesContainer`
+    * `ArticlesPage`
 
 * `/subscription/:source_url` (Latest articles from particular source)
-  * `SourcesShow`
+  * `SourceArticlesPage`
     * `ArticleComponent`
 
-* `/organize` (Edit feed sources)
-  * `FeedsForm`
+* `/discover` (Edit feed sources)
+  * `SourcesPage`
