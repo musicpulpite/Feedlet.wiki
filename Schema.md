@@ -1,17 +1,18 @@
 
-## `Users`
+## `users`
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
 |`id`             |integer    |not null, primary key    |
 |`username`       |string     |not null, indexed, unique|
 |`email`          |string     |not null, unique         |
 |`password_digest`|string     |not null                 |
+|`demo`           |boolean    |not null                 |
 |`created_at`     |datetime   |not null                 |
 |`updated_at`     |datetime   |not null                 |
 
 index on `username, unique: true`<br/> 
 
-## `Sessions`
+## `sessions`
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
 |`id`             |integer    |not null, primary key    |
@@ -22,7 +23,7 @@ index on `username, unique: true`<br/>
 index on `user_id`<br/>
 index on `session token, unique: true`
 
-## `User Feeds`
+## `user_feeds`
 
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
@@ -33,7 +34,7 @@ index on `session token, unique: true`
 
 index on `[user_id, feed_name], unique: true`<br/>
 
-## `Feed Sources`
+## `feed_sources`
 
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
@@ -43,17 +44,21 @@ index on `[user_id, feed_name], unique: true`<br/>
 
 index on `[feed_id, source_id], unique: true`<br/>
 
-## `Sources` 
+## `news_sources` 
 
 |column name         |data type  |details                  |
 |--------------------|-----------|-------------------------|
 |`id`                |integer    |not null, primary key    |
+|`source_id`         |string     |not null, indexed        |
 |`source_name`       |string     |not null, indexed        |
 |`source_logo_url`   |string     |not null                 |
 |`source_description`|text       |not null                 |
 |`source_url`        |string     |not null                 |
 
-## `Articles`
+index on `source_id, unique: true`<br/>
+index on `source_name, unique: true`<br/>
+
+## `articles`
  
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
@@ -66,8 +71,9 @@ index on `[feed_id, source_id], unique: true`<br/>
 |`content`        |text       |not null                 |
 
 index on `source_name`<br/>
+index on `article_url, unique: true`
 
-## `Reads`
+## `favorites`
  
 |column name      |data type  |details                  |
 |-----------------|-----------|-------------------------|
