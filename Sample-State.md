@@ -4,7 +4,8 @@
     user: {
       id: 25,
       username: "news-junkie",
-      feed_ids: [45, 46, 49, 53] 
+      feed_ids: [45, 46, 49, 53],
+      source_list: ['ars-technica', 'espn', 'mashable']
     },
     feeds: {
       45: { feed_name: "Tech", source_ids: [2, 35, 79]},
@@ -25,15 +26,15 @@
       title: "Tesla picks Telco Executive...", author: "Jon Russel",
       date_created: "Thursday, October 8, 2018 12:35:00"},
       ...
-    },
-    reads: { article_ids: [458, 467, 504, 2268]}
+    }
   },
   ui: {
-    loading: true/false
+    modal: 'article-popup-page'
+    optional_props: {article: {article_id: 48, source_id: 2,...}, saved: false, index: 5}
   },
   errors: {
-    login: ["Incorrect username/password combination"],
-    newFeedForm: ["Feed must contain sources"],
+    session: ["Incorrect username/password combination"],
+    form: ["Invalid article reference"],
   },
   session: { currentUserId: 25 }
 }
