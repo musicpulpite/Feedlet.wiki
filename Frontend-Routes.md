@@ -33,3 +33,7 @@ The following routes, defined in `Sidebar` will render the components in the mai
 
 * `/discover` (Edit feed sources)
   * `SourcesPage`
+
+* `/search/:searchQuery` (search results from all subscribed sources)
+  *`SearchArticlesContainer`
+    *`ArticlesPage`
