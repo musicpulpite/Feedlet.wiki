@@ -32,6 +32,6 @@
 * `POST /api/articles` - add "read later" article meta-data to the data table
 * `DELETE /api/articles` - remove an article from "read later"
 
-### `article_reads`
-* `GET /api/article_reads` - retrieve all "read" data for a particular user
-* `POST /api/article_reads` - add a "read" record to the data table
+### `favorites`
+* `GET /api/article_reads` - retrieve all "read later" articles for a particular user
+* `POST /api/article_reads` - add a new favorite association and save the favorited article to the database if not already done so
